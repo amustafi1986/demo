@@ -2,6 +2,7 @@ package com.example.demo.nullable;
 
 import com.example.demo.nullable.data.Numbers;
 import com.example.demo.nullable.data.SampleData;
+import com.example.demo.nullable.data.SampleDataRecord;
 import com.example.demo.nullable.data.SampleOptionalData;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.stereotype.Service;
@@ -55,6 +56,32 @@ public class JsonNullableService {
         }
       }
 
+
+    return response.toString();
+  }
+
+  public String isNullOrNotSentNullableRecord(SampleDataRecord data) {
+    SampleData existingData = getExistingData();
+
+    StringBuffer response = new StringBuffer();
+    //If the age field is null, then the age key was not sent in the json request
+    if(data.age() == null) {
+      response.append("No age key sent in the json.");
+    } else {
+      //If age field was sent with an empty string
+      if (!data.age().isPresent()) {
+        response.append("No data sent in the request.");
+      }
+      else {
+        //If age field was specifically set to null
+        if(data.age().get() == null) {
+          response.append("Age sent is: " + data.age().get() + " & will be deleted");
+        }
+        else {
+          response.append("Age has been updated from " + existingData.getAge().get() + " to " + data.age().get());
+        }
+      }
+    }
 
     return response.toString();
   }
